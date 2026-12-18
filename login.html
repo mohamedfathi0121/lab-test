@@ -1,122 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login Page</title>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
+      body {
+        font-family: Arial, sans-serif;
+        background: #226fbd;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
 
-        .login-container {
-            background: white;
-            padding: 35px;
-            width: 320px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
+      .login-container {
+        background: white;
+        padding: 35px;
+        width: 320px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
 
-        h2 {
-            text-align: center;
-            margin-bottom: 25px;
-        }
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+      }
 
-        input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-        }
+      input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+      }
 
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            margin-top: 15px;
-        }
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 15px;
+      }
 
-        button:hover {
-            background: #1d4ed8;
-        }
+      button:hover {
+        background: #1d4ed8;
+      }
 
-        #message {
-            text-align: center;
-            margin-top: 15px;
-        }
+      #message {
+        text-align: center;
+        margin-top: 15px;
+      }
     </style>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <div class="login-container">
+      <h2>Welcome Back</h2>
 
-        <h2>Welcome Back</h2>
+      <form id="loginForm">
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          required
+        />
 
-        <form id="loginForm">
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          required
+        />
 
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter your email"
-                required
-            >
+        <button type="submit">Login</button>
+      </form>
 
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                required
-            >
-
-            <button type="submit">Login</button>
-
-        </form>
-
-        <p id="message"></p>
-
+      <p id="message"></p>
     </div>
 
     <script>
-        const correctEmail = "admin@gmail.com";
-        const correctPassword = "123456";
+      const correctEmail = "admin@gmail.com";
+      const correctPassword = "123456";
 
-        document.getElementById("loginForm")
-            .addEventListener("submit", function(event) {
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
 
-                event.preventDefault();
+          const email = document.getElementById("email").value;
+          const password = document.getElementById("password").value;
 
-                const email = document.getElementById("email").value;
-                const password = document.getElementById("password").value;
+          const message = document.getElementById("message");
 
-                const message = document.getElementById("message");
-
-                if (email === correctEmail && password === correctPassword) {
-
-                    message.textContent = "Login Successful! Welcome Admin.";
-                    message.style.color = "green";
-
-                } else {
-
-                    message.textContent = "Invalid Email or Password!";
-                    message.style.color = "red";
-
-                }
-            });
+          if (email === correctEmail && password === correctPassword) {
+            message.textContent = "Login Successful! Welcome Admin.";
+            message.style.color = "green";
+          } else {
+            message.textContent = "Invalid Email or Password!";
+            message.style.color = "red";
+          }
+        });
     </script>
-
-</body>
+  </body>
 </html>
